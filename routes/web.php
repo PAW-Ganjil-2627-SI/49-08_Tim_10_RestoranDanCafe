@@ -110,5 +110,9 @@ Route::middleware('auth')->group(function () {
     // PEGAWAI MINO
     Route::resource('/pegawai', PegawaiController::class)
         ->except(['show']);
+});
 
+// API PUBLIK (TANPA LOGIN)
+Route::get('/api/pegawai', function () {
+    return response()->json(\App\Models\Pegawai::all());
 });

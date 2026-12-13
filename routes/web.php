@@ -13,3 +13,11 @@ Route::post('/booking/batal', [RestoranController::class, 'batalBooking'])->name
 Route::delete('/edit/{id}', [RestoranController::class, 'hapus'])->whereNumber('id')->name('meja.hapus');
 Route::get('/tambah', [RestoranController::class, 'tambah'])->name('meja.tambah');
 Route::post('/tambah', [RestoranController::class, 'simpan'])->name('meja.simpan');
+
+Route::get('/api/meja', function () {
+    return \Illuminate\Support\Facades\DB::table('meja as m')
+        ->join('area as a', 'm.id_area', '=', 'a.id_area')
+        ->select('m.id_meja', 'm.nomor_meja', 'a.nama_area', 'm.kapasitas')
+        ->orderBy('m.nomor_meja')
+        ->get();
+});

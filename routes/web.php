@@ -215,9 +215,9 @@ Route::middleware('auth')->group(function () {
         ->name('booking.batal');
 
 });
-// ==========================================
-// API PUBLIK (TANPA LOGIN)
-// ==========================================
-Route::get('/api/menu', function () {
-    return response()->json(\App\Models\Menu::all());
-});
+    // ==========================================
+    // API PUBLIK (TANPA LOGIN)
+    // ==========================================
+    Route::get('/api/menu', function () {
+        return response()->json(\App\Models\Menu::all());
+    });

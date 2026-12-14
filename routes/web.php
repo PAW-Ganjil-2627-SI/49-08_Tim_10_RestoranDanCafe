@@ -171,3 +171,5 @@ Route::get('/api/meja', function () {
         ->orderBy('m.nomor_meja')
         ->get();
 });
+
+// Endpoint API publik

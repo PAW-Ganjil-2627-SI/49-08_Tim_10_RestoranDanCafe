@@ -12,8 +12,7 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        $this->call(RestoranSeeder::class);
-
+                $this->call(RestoranSeeder::class);
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
